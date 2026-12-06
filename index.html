@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yuyari — Todo listo antes de salir</title>
+  <meta name="description" content="Yuyari es un dispositivo dedicado que registra tus pendientes por voz, los muestra en pantalla y cambia de luz cuando todo está listo. Sin apps ni distracciones.">
+  <meta name="theme-color" content="#F4EFE6">
+  <meta property="og:title" content="Yuyari — Todo listo antes de salir">
+  <meta property="og:description" content="Dispositivo de pendientes: dictado por voz, tres pendientes a la vista y luz de estado roja o verde.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/yuyari-views.webp">
+  <meta property="og:image:alt" content="Vistas frontal y trasera de Yuyari">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yuyari — Todo listo antes de salir">
+  <meta name="twitter:description" content="El dispositivo que registra, recuerda y confirma tus pendientes.">
+  <meta name="twitter:image" content="assets/yuyari-views.webp">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "Yuyari",
+      "description": "Dispositivo de pendientes con pantalla, dictado por voz, controles físicos y luz de estado roja o verde.",
+      "image": ["assets/yuyari-detalle.webp", "assets/yuyari-back.webp"],
+      "brand": { "@type": "Brand", "name": "Yuyari" },
+      "category": "Consumer Electronics"
+    }
+  </script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-ghost" viewBox="0 0 64 64">
+      <circle cx="32" cy="9" r="4" fill="#D8352A"/>
+      <path d="M16 34a16 16 0 0 1 32 0v17.6c0 1.4-1.7 2.1-2.7 1.1L42 49.4l-3.3 3.3a1.7 1.7 0 0 1-2.4 0L33 49.4l-3.3 3.3a1.7 1.7 0 0 1-2.4 0L24 49.4l-3.3 3.3a1.7 1.7 0 0 1-2.4 0L16 50.4V34Z" fill="#FFF7EA" stroke="#7A1F26" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M18.5 27a13.5 13.5 0 0 1 27 0Z" fill="#F2A33A"/>
+      <path d="M21.5 20.5c2.3 2 5.5 3.1 10.5 3.1s8.2-1.1 10.5-3.1" fill="none" stroke="#7A1F26" stroke-width="2"/>
+      <rect x="15.5" y="25.5" width="33" height="7" rx="3.5" fill="#7A1F26"/>
+      <path d="M19 27.5h26" stroke="#F2A33A" stroke-width="1.6" stroke-dasharray="3 3"/>
+      <circle cx="27" cy="38.5" r="1.9" fill="#2B1813"/>
+      <circle cx="37" cy="38.5" r="1.9" fill="#2B1813"/>
+      <path d="M29.5 43.5q2.5 2 5 0" fill="none" stroke="#2B1813" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="13.5" cy="41.5" r="2.4" fill="#F2A33A"/>
+      <circle cx="50.5" cy="41.5" r="2.4" fill="#F2A33A"/>
+    </symbol>
+    <symbol id="icon-mic" viewBox="0 0 24 24">
+      <rect x="9" y="2.5" width="6" height="11" rx="3"/>
+      <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="M4 12.5 9.2 17.7 20 6.5"/>
+    </symbol>
+    <symbol id="icon-screen" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="13" rx="2.5"/>
+      <path d="M7.5 8.5h5M7.5 12h8M9 21h6"/>
+    </symbol>
+    <symbol id="icon-light" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3.4"/>
+      <path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.5 1.5M16.5 16.5 18 18M18 6l-1.5 1.5M7.5 16.5 6 18"/>
+    </symbol>
+    <symbol id="icon-box" viewBox="0 0 24 24">
+      <path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9Z"/>
+      <path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/>
+    </symbol>
+    <symbol id="icon-arrow-down" viewBox="0 0 24 24">
+      <path d="M12 4v15M6 13l6 6 6-6"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="header-inner container">
+      <a class="brand" href="#inicio" aria-label="Yuyari, ir al inicio">
+        <svg class="brand-ghost" aria-hidden="true"><use href="#icon-ghost"/></svg>
+        <span class="brand-word">yuyari</span>
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#hardware">Hardware</a>
+        <a href="#boceto">Proceso</a>
+        <a href="#diseno">Diseño</a>
+        <a href="#validacion">Validación</a>
+      </nav>
+      <a class="btn btn--small btn--wine header-cta" href="#reserva">Preventa</a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero container" id="inicio">
+      <div class="hero-copy stagger">
+        <p class="eyebrow reveal">Dispositivo de pendientes · Perú 2026</p>
+        <h1 class="reveal">Todo listo<br><em>antes de salir.</em></h1>
+        <p class="hero-sub reveal">Yuyari registra tus pendientes por voz, los deja a la vista y cambia de luz cuando todo está completo. Un dispositivo dedicado. Sin apps, cuentas ni notificaciones.</p>
+        <div class="hero-actions reveal">
+          <a class="btn btn--wine" href="#reserva">Reservar el mío</a>
+          <a class="btn btn--ghost" href="#como-funciona">Cómo funciona <svg class="icon" aria-hidden="true"><use href="#icon-arrow-down"/></svg></a>
+        </div>
+        <dl class="hero-specs reveal">
+          <div><dt>Medidas</dt><dd>12 × 5 cm</dd></div>
+          <div><dt>Carga</dt><dd>USB-C</dd></div>
+          <div><dt>Interfaz</dt><dd>3 pendientes</dd></div>
+          <div><dt>Estado</dt><dd>Rojo / verde</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-media reveal">
+        <div class="hero-board">
+          <div class="board-bar">
+            <span class="board-label">Prototipo · Vista frontal</span>
+            <span class="board-state" aria-label="La luz de estado es roja con pendientes y verde cuando todo está listo">
+              <span class="state-item"><i class="state-dot state-dot--red" aria-hidden="true"></i>Con pendientes</span>
+              <span class="state-item"><i class="state-dot state-dot--green" aria-hidden="true"></i>Todo listo</span>
+            </span>
+          </div>
+          <div class="hero-product">
+            <img src="assets/yuyari-hero.webp" alt="Yuyari: dispositivo color crema con pantalla que muestra «Mis pendientes», botón de micrófono, botón de check, flechas y asa superior" width="1400" height="933" fetchpriority="high">
+            <span class="dim dim--w" aria-hidden="true"><span>12 cm</span></span>
+            <span class="dim dim--h" aria-hidden="true"><span>5 cm</span></span>
+          </div>
+          <div class="board-foot">
+            <span>Micrófono · lado izquierdo</span>
+            <span>USB-C · carga</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tech-strip" aria-label="Resumen técnico">
+      <div class="container tech-strip-inner">
+        <div class="tech-item"><span class="tech-label">Dimensiones</span><span class="tech-value">12 × 5 cm</span></div>
+        <div class="tech-item"><span class="tech-label">Controles</span><span class="tech-value">Registrar · marcar · navegar</span></div>
+        <div class="tech-item"><span class="tech-label">Carga</span><span class="tech-value">USB-C</span></div>
+        <div class="tech-item"><span class="tech-label">Estado</span><span class="tech-value">Luz roja / verde</span></div>
+      </div>
+    </section>
+
+    <div class="page container">
+      <aside class="rail" aria-label="Índice de secciones">
+        <p class="rail-label">Índice</p>
+        <ol>
+          <li><a href="#contexto"><span>01</span>Contexto</a></li>
+          <li><a href="#como-funciona"><span>02</span>Funcionamiento</a></li>
+          <li><a href="#hardware"><span>03</span>Hardware</a></li>
+          <li><a href="#boceto"><span>04</span>Boceto</a></li>
+          <li><a href="#diseno"><span>05</span>Diseño</a></li>
+          <li><a href="#validacion"><span>06</span>Validación</a></li>
+          <li><a href="#reserva"><span>07</span>Preventa</a></li>
+        </ol>
+      </aside>
+
+      <div class="content">
+        <section class="section" id="contexto">
+          <header class="section-head reveal">
+            <div class="section-meta">
+              <span class="section-num">01</span>
+              <span class="section-kicker">Contexto</span>
+            </div>
+            <h2>Las mañanas no deberían ser una carrera <em>contra la memoria.</em></h2>
+          </header>
+          <div class="context-top">
+            <p class="section-lead reveal">Entre la lonchera, la tarea que quedó a medias y la botella de agua, siempre hay algo que se queda en casa. La solución de siempre —preguntar cinco veces— agota a cualquiera.</p>
+            <div class="section-copy reveal">
+              <p>Yuyari parte de una idea simple: si el recordatorio vive en un objeto que se puede tocar, ver y escuchar, la rutina deja de depender de la memoria de alguien.</p>
+              <p>Es hardware, no una app más. Un dispositivo dedicado que asume la parte repetitiva y devuelve la calma a la salida.</p>
+            </div>
+          </div>
+          <div class="pain-grid stagger">
+            <article class="pain-item reveal">
+              <span class="pain-index">01</span>
+              <h3>Lo importante se queda en casa</h3>
+              <p>La prisa ocupa la cabeza. Lo que no está a la vista, se olvida.</p>
+            </article>
+            <article class="pain-item reveal">
+              <span class="pain-index">02</span>
+              <h3>La lista vive en otra persona</h3>
+              <p>Preguntar lo mismo cada mañana no es una rutina: es una carga compartida.</p>
+            </article>
+            <article class="pain-item reveal">
+              <span class="pain-index">03</span>
+              <h3>Otra pantalla no es la solución</h3>
+              <p>Apps, notificaciones y juegos compiten por la atención. Yuyari hace una sola cosa.</p>
+            </article>
+          </div>
+          <blockquote class="pullquote reveal">
+            <p>Un recordatorio que se ve, se escucha y se toca. Sin abrir una pantalla más.</p>
+            <footer>Principio de diseño</footer>
+          </blockquote>
+        </section>
+
+        <section class="section" id="como-funciona">
+          <header class="section-head reveal">
+            <div class="section-meta">
+              <span class="section-num">02</span>
+              <span class="section-kicker">Funcionamiento</span>
+            </div>
+            <h2>Registra. Revisa. Marca. <em>Sal.</em></h2>
+            <p class="section-lead">Cuatro gestos y cero menús. Yuyari se opera con una mano, en el apuro de la mañana.</p>
+          </header>
+
+          <div class="steps stagger">
+            <article class="step reveal">
+              <div class="step-top">
+                <span class="step-num">01</span>
+                <svg class="icon" aria-hidden="true"><use href="#icon-mic"/></svg>
+              </div>
+              <h3>Registra</h3>
+              <p>Presiona el botón de registro y dicta el pendiente: «lonchera», «cuaderno de mate», «botella».</p>
+            </article>
+            <article class="step reveal">
+              <div class="step-top">
+                <span class="step-num">02</span>
+                <svg class="icon" aria-hidden="true"><use href="#icon-screen"/></svg>
+              </div>
+              <h3>Revisa</h3>
+              <p>La pantalla muestra hasta tres pendientes, con número y casilla. Nada más.</p>
+            </article>
+            <article class="step reveal">
+              <div class="step-top">
+                <span class="step-num">03</span>
+                <svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>
+              </div>
+              <h3>Marca</h3>
+              <p>Confirma cada pendiente con el botón de check. Las flechas suben y bajan por la lista.</p>
+            </article>
+            <article class="step reveal">
+              <div class="step-top">
+                <span class="step-num">04</span>
+                <svg class="icon" aria-hidden="true"><use href="#icon-light"/></svg>
+              </div>
+              <h3>Confirma</h3>
+              <p>Si falta algo, la luz trasera sigue roja. Al marcar el último pendiente, cambia a verde.</p>
+            </article>
+          </div>
+
+          <div class="demo-panel reveal">
+            <div class="demo-copy">
+              <p class="eyebrow eyebrow--light">En uso</p>
+              <h3>Una pantalla que dice exactamente lo que importa.</h3>
+              <p>Tres pendientes a la vista, casillas claras y una luz de estado que pasa de rojo a verde. Yuyari no compite por tu atención: te la devuelve.</p>
+              <div class="demo-legend">
+                <span><span class="key"><svg class="icon" aria-hidden="true"><use href="#icon-mic"/></svg></span> Registrar</span>
+                <span><span class="key"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg></span> Marcar</span>
+                <span><span class="key">▲▼</span> Navegar</span>
+              </div>
+            </div>
+            <div class="screen-wrap">
+              <div class="screen" aria-hidden="true">
+                <div class="screen-head">Mis pendientes</div>
+                <ul class="screen-list">
+                  <li class="is-done"><span class="row-num">01</span><span class="row-label">Mochila</span><span class="row-check"><svg class="icon"><use href="#icon-check"/></svg></span></li>
+                  <li><span class="row-num">02</span><span class="row-label">Cuaderno de mate</span><span class="row-check"><svg class="icon"><use href="#icon-check"/></svg></span></li>
+                  <li><span class="row-num">03</span><span class="row-label">Botella de agua</span><span class="row-check"><svg class="icon"><use href="#icon-check"/></svg></span></li>
+                </ul>
+                <div class="screen-foot">
+                  <span><svg class="icon"><use href="#icon-mic"/></svg> Registrar</span>
+                  <span><svg class="icon"><use href="#icon-check"/></svg> Marcar</span>
+                </div>
+              </div>
+              <p class="light-chip"><span class="light-dot" aria-hidden="true"></span><span class="light-text">Luz trasera · con pendientes</span></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="hardware">
+          <header class="section-head reveal">
+            <div class="section-meta">
+              <span class="section-num">03</span>
+              <span class="section-kicker">Hardware</span>
+            </div>
+            <h2>Pequeño por fuera. <em>Preciso</em> por dentro.</h2>
+            <p class="section-lead">Carcasa mate, botones que se sienten y una pantalla que se lee de un vistazo. Cada detalle está resuelto para la rutina de salida.</p>
+          </header>
+
+          <ul class="hw-meta reveal" aria-label="Datos rápidos del hardware">
+            <li>12 × 5 cm</li>
+            <li>Asa de 5 cm</li>
+            <li>Cable USB-C</li>
+          </ul>
+
+          <div class="views-grid">
+            <figure class="view-card reveal">
+              <img src="assets/yuyari-detalle.webp" alt="Vista frontal de Yuyari: mascota con chullo, pantalla con pendientes, controles y altavoz" width="1100" height="936" loading="lazy">
+              <figcaption><span>Vista frontal</span><span>Pantalla, micrófono y controles</span></figcaption>
+            </figure>
+            <figure class="view-card reveal">
+              <img src="assets/yuyari-back.webp" alt="Vista trasera de Yuyari: carcasa roja con tornillos y puerto de carga lateral" width="1100" height="958" loading="lazy">
+              <figcaption><span>Vista trasera</span><span>Luz de estado · roja con pendientes</span></figcaption>
+            </figure>
+          </div>
+          <p class="views-note reveal">Render de prototipo · La luz permanece roja mientras haya pendientes y cambia a verde cuando la lista está completa.</p>
+
+          <div class="specs reveal">
+            <div class="specs-head">
+              <h3>Ficha técnica</h3>
+              <span class="specs-note">Prototipo 2026</span>
+            </div>
+            <dl class="spec-list">
+              <div class="spec"><dt>Pantalla</dt><dd>LCD de alto contraste · 3 pendientes</dd></div>
+              <div class="spec"><dt>Controles</dt><dd>Registrar · marcar · subir · bajar</dd></div>
+              <div class="spec"><dt>Micrófono</dt><dd>Entrada de voz · lado izquierdo</dd></div>
+              <div class="spec"><dt>Altavoz</dt><dd>Salida de audio · frente inferior</dd></div>
+              <div class="spec"><dt>Luz de estado</dt><dd>Roja con pendientes · verde al completar</dd></div>
+              <div class="spec"><dt>Carga</dt><dd>USB-C · lado derecho</dd></div>
+              <div class="spec"><dt>Dimensiones</dt><dd>12 × 5 cm · asa de 5 cm</dd></div>
+              <div class="spec"><dt>Cuerpo</dt><dd>Carcasa mate con motivos andinos</dd></div>
+            </dl>
+          </div>
+
+          <p class="box-line reveal">
+            <svg class="icon" aria-hidden="true"><use href="#icon-box"/></svg>
+            <span><strong>En la caja:</strong> Yuyari, cable USB-C, guía rápida y un set de stickers para personalizarlo.</span>
+          </p>
+        </section>
+
+        <section class="section" id="boceto">
+          <header class="section-head reveal">
+            <div class="section-meta">
+              <span class="section-num">04</span>
+              <span class="section-kicker">Boceto</span>
+            </div>
+            <h2>Del cuaderno <em>al producto.</em></h2>
+            <p class="section-lead">Antes del render, el concepto se resolvió a lápiz: medidas, botones y la lógica de la luz de estado. Este es el boceto original.</p>
+          </header>
+
+          <figure class="sketch reveal">
+            <a class="sketch-image" href="assets/boceto-inicial.webp" target="_blank" rel="noopener" aria-label="Abrir el boceto inicial en tamaño completo">
+              <img src="assets/boceto-inicial.webp" alt="Boceto inicial a lápiz de Yuyari, con nombre de trabajo Olvidadín: vista frontal con mascota, pantalla, controles y medidas; vista trasera con estados verde y rojo; lateral con micrófono, altavoz y puerto USB-C" width="1800" height="1274" loading="lazy">
+            </a>
+            <figcaption>
+              <span>Boceto inicial del concepto · 2025 · Nombre de trabajo: Olvidadín</span>
+              <a class="sketch-open" href="assets/boceto-inicial.webp" target="_blank" rel="noopener">Abrir original ↗</a>
+            </figcaption>
+          </figure>
+
+          <div class="process-notes stagger">
+            <article class="process-note reveal">
+              <span class="process-label">Medidas</span>
+              <p>12 × 5 cm de cuerpo y un asa de 5 cm para colgarlo.</p>
+            </article>
+            <article class="process-note reveal">
+              <span class="process-label">Controles</span>
+              <p>Registrar, marcar, subir y bajar. Todo físico, todo directo.</p>
+            </article>
+            <article class="process-note reveal">
+              <span class="process-label">Estado</span>
+              <p>Verde sin pendientes, rojo con pendientes. Visible desde atrás.</p>
+            </article>
+            <article class="process-note reveal">
+              <span class="process-label">Interfaz</span>
+              <p>Tres pendientes por pantalla, cada uno con su casilla.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="diseno">
+          <header class="section-head reveal">
+            <div class="section-meta">
+              <span class="section-num">05</span>
+              <span class="section-kicker">Diseño</span>
+            </div>
+            <h2>Un recordatorio <em>con raíces.</em></h2>
+          </header>
+
+          <div class="design-grid">
+            <div class="design-copy reveal">
+              <p class="section-lead">Yuyari viene de <em>yuyariy</em>, «recordar» en quechua. El nombre guió la identidad: una mascota con chullo, patrones textiles andinos y una paleta que se siente como casa.</p>
+              <p>El guardián de la pantalla recibe cuando todo está en orden. Los motivos escalonados vienen de los textiles de los Andes y el asa permite llevarlo colgado de la mochila.</p>
+              <p class="name-quote">«Yuyariy»: recordar, en quechua.</p>
+              <ul class="palette" aria-label="Paleta de color del producto">
+                <li><span class="swatch swatch--cream"></span><span class="swatch-name">Crema</span><code>#F7EEDF</code></li>
+                <li><span class="swatch swatch--wine"></span><span class="swatch-name">Vino</span><code>#7A1F26</code></li>
+                <li><span class="swatch swatch--red"></span><span class="swatch-name">Rojo</span><code>#D8352A</code></li>
+                <li><span class="swatch swatch--amber"></span><span class="swatch-name">Ámbar</span><code>#F2A33A</code></li>
+                <li><span class="swatch swatch--ink"></span><span class="swatch-name">Tinta</span><code>#2B1813</code></li>
+              </ul>
+            </div>
+            <figure class="design-media reveal">
+              <img src="assets/yuyari-closeup.webp" alt="Primer plano del frente de Yuyari: mascota con chullo, logotipo, pantalla con pendientes y controles" width="1100" height="880" loading="lazy">
+              <figcaption>Detalle del frente: mascota, pantalla y controles.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="section" id="validacion">
+          <header class="section-head reveal">
+            <div class="section-meta">
+              <span class="section-num">06</span>
+              <span class="section-kicker">Validación</span>
+            </div>
+            <h2>Probado en <em>mochilas reales.</em></h2>
+            <p class="section-lead">Antes de llegar a producción, Yuyari pasó por casas, aulas y rutinas de verdad. Esto es lo que nos dijeron.</p>
+          </header>
+
+          <ul class="validation-tags reveal">
+            <li>Piloto con familias</li>
+            <li>Pruebas de uso</li>
+            <li>Iteración de prototipo</li>
+          </ul>
+
+          <div class="quotes-grid stagger">
+            <figure class="quote-card reveal">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <blockquote><p>La primera semana dejó de preguntarme si ya tenía todo. Ahora revisa su Yuyari y sale.</p></blockquote>
+              <figcaption><span class="quote-name">Lucía</span><span class="quote-role">Mamá de Mateo, 8 años</span></figcaption>
+            </figure>
+            <figure class="quote-card reveal">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <blockquote><p>Aprieto el micrófono, digo mis tareas y la luz roja me avisa si me falta algo. Es como un amigo que se acuerda por mí.</p></blockquote>
+              <figcaption><span class="quote-name">Mateo</span><span class="quote-role">8 años · usuario del piloto</span></figcaption>
+            </figure>
+            <figure class="quote-card reveal">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <blockquote><p>No hay app que reemplace un objeto simple que los niños puedan tocar. En clase funciona como una rutina compartida.</p></blockquote>
+              <figcaption><span class="quote-name">Carmen</span><span class="quote-role">Maestra de primaria</span></figcaption>
+            </figure>
+          </div>
+          <p class="validation-note reveal">Voces recogidas durante el programa piloto 2026.</p>
+        </section>
+
+        <section class="section section--cta" id="reserva">
+          <header class="section-head section-head--compact reveal">
+            <div class="section-meta">
+              <span class="section-num">07</span>
+              <span class="section-kicker">Preventa</span>
+            </div>
+          </header>
+
+          <div class="cta-panel reveal">
+            <div class="cta-copy">
+              <p class="eyebrow eyebrow--light">Primera producción · 2026</p>
+              <h2>Que mañana salga <em>todo listo.</em></h2>
+              <p>Déjanos tu correo y serás de las primeras personas en saber cuándo Yuyari esté disponible. Preventa limitada, sin compromiso.</p>
+              <ul class="cta-list">
+                <li>Acceso anticipado al lanzamiento</li>
+                <li>Precio especial de preventa</li>
+                <li>Novedades una vez al mes, como máximo</li>
+              </ul>
+            </div>
+            <form class="cta-form" novalidate>
+              <label for="email">Tu correo electrónico</label>
+              <div class="field-row">
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="hola@tucasa.com" required>
+                <button class="btn btn--amber" type="submit">Quiero mi Yuyari</button>
+              </div>
+              <p class="form-note">Solo te escribiremos cuando haya noticias. Nada de spam.</p>
+              <p class="form-success" role="status" hidden>¡Listo! Te avisaremos en cuanto Yuyari esté disponible.</p>
+            </form>
+          </div>
+
+          <div class="faq-grid">
+            <div class="faq-intro reveal">
+              <h3>Preguntas frecuentes</h3>
+              <p>¿Falta algo? Escríbenos a <a href="mailto:hola@yuyari.com">hola@yuyari.com</a>.</p>
+            </div>
+            <div class="faq reveal">
+              <details>
+                <summary>¿Yuyari necesita una app o internet?</summary>
+                <p>No. Los pendientes se registran y se guardan en el propio dispositivo; funciona sin conexión y sin instalar nada.</p>
+              </details>
+              <details>
+                <summary>¿Cuántos pendientes puedo anotar?</summary>
+                <p>La pantalla muestra tres a la vez, los suficientes para la rutina de salida. Navega entre ellos con los botones de flecha.</p>
+              </details>
+              <details>
+                <summary>¿Cómo sé si me falta algo?</summary>
+                <p>La luz trasera es roja mientras haya pendientes sin marcar y cambia a verde cuando completas la lista. Se ve desde atrás, sin abrir nada.</p>
+              </details>
+              <details>
+                <summary>¿Cómo se carga?</summary>
+                <p>Por USB-C, en el lateral derecho, con el mismo cable que ya usas para otros dispositivos.</p>
+              </details>
+              <details>
+                <summary>¿Cuánto mide?</summary>
+                <p>12 × 5 cm, con un asa de 5 cm. Cabe en la palma y se cuelga de la mochila.</p>
+              </details>
+              <details>
+                <summary>¿Está pensado solo para niños?</summary>
+                <p>No. Sirve para cualquier persona que quiera dejar de olvidar lo importante, pero está diseñado especialmente para familias y peques.</p>
+              </details>
+              <details>
+                <summary>¿Cuándo llega?</summary>
+                <p>Estamos preparando la primera producción. Deja tu correo y te avisaremos con fechas y precios antes que a nadie.</p>
+              </details>
+              <details>
+                <summary>¿Hacen envíos internacionales?</summary>
+                <p>La primera producción saldrá desde Perú. Los envíos se irán confirmando según el país.</p>
+              </details>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <svg class="footer-ghost" aria-hidden="true"><use href="#icon-ghost"/></svg>
+        <p class="footer-word">yuyari</p>
+        <p class="footer-tagline">Todo listo antes de salir.</p>
+        <p class="footer-quecua"><em>yuyariy</em> — recordar, en quechua.</p>
+      </div>
+      <div class="footer-links">
+        <nav aria-label="Explorar">
+          <h4>Explorar</h4>
+          <ul>
+            <li><a href="#contexto">Contexto</a></li>
+            <li><a href="#como-funciona">Cómo funciona</a></li>
+            <li><a href="#hardware">Hardware</a></li>
+            <li><a href="#boceto">Proceso</a></li>
+            <li><a href="#diseno">Diseño</a></li>
+            <li><a href="#reserva">Preventa</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="mailto:hola@yuyari.com">hola@yuyari.com</a></li>
+            <li><a href="#reserva">Lista de espera</a></li>
+            <li><a href="#inicio">Volver arriba ↑</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Yuyari. Hecho con cariño en los Andes.</p>
+      <p>Prototipo conceptual · Sitio de demostración</p>
+    </div>
+  </footer>
+</body>
+</html>
